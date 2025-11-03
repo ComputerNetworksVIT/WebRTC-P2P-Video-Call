@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebRTC Video Call</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --success: #10b981;
+            --danger: #ef4444;
+            --bg: #f9fafb;
+            --surface: #ffffff;
+            --text: #111827;
+            --border: #e5e7eb;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: var(--surface);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+        }
+
+        h1 {
+            color: var(--text);
+            margin-bottom: 10px;
+            font-size: 2rem;
+        }
+
+        .subtitle {
+            color: #6b7280;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text);
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
+        }
+
+        .icon {
+            font-size: 1.2rem;
+        }
+
+        .info-box {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .info-box h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        .info-box p {
+            color: #374151;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📹 Video Call</h1>
+        <p class="subtitle">Connect with anyone, anywhere</p>
+
+        <form id="joinForm">
+            <div class="form-group">
+                <label for="roomId">Room ID</label>
+                <input 
+                    type="text" 
+                    id="roomId" 
+                    placeholder="Enter room name (e.g., room1)"
+                    value="room1"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="signalServer">Signaling Server</label>
+                <input 
+                type="text" 
+                id="signalServer" 
+                placeholder="wss://localhost:8765"
+                value="wss://localhost:8765"
+                required
+            >
+
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                <span class="icon">🚀</span>
+                <span>Join Call</span>
+            </button>
+        </form>
+
+        <div class="info-box">
+            <h3>💡 How to use:</h3>
+            <p>
+                1. Enter the same room ID on both devices<br>
+                2. Make sure signaling server is running<br>
+                3. Click "Join Call" to connect<br>
+                4. Allow camera and microphone access
+            </p>
+        </div>
+    </div>
+
+   <script>
+    // Auto-detect the correct signaling server URL
+    window.addEventListener('DOMContentLoaded', function() {
+        const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+        const hostname = window.location.hostname;
+        const signalInput = document.getElementById('signalServer');
+        
+        // Set default signaling server to match current host
+        signalInput.value = `${protocol}//${hostname}:8765`;
+    });
+
+    document.getElementById('joinForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const roomId = document.getElementById('roomId').value;
+        const signalServer = document.getElementById('signalServer').value;
+        
+        // Store in sessionStorage
+        sessionStorage.setItem('roomId', roomId);
+        sessionStorage.setItem('signalServer', signalServer);
+        
+        // Navigate to call page
+        window.location.href = '/call';
+    });
+</script>
+
+</body>
+</html>

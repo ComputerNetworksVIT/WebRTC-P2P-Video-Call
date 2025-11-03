@@ -1,0 +1,12 @@
+# Web Framework
+flask==3.0.0
+werkzeug==3.0.1
+
+# WebSocket Server
+websockets==12.0
+
+# SSL Certificate Generation
+cryptography==41.0.7
+
+# Optional: For better development experience
+python-dotenv==1.0.0
